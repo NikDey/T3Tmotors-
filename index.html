@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T3T Motors</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .top-bar {
+      background-color: #e0f7f1;
+      font-size: 14px;
+    }
+    .navbar-custom {
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .search-bar {
+      background-color: #e0f7f1;
+      padding: 10px;
+    }
+    .search-input {
+      border-radius: 20px;
+      padding-left: 15px;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      animation: pulse 2s infinite;
+      z-index: 1000;
+    }
+    .whatsapp-float i {
+      font-size: 24px;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background-color: white;
+      padding: 1rem;
+      position: absolute;
+      right: 10px;
+      top: 60px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+    .mobile-menu a {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="top-bar py-1 px-3 d-flex justify-content-between align-items-center">
+  <div><i class="fas fa-phone"></i> Call: 0709 726900</div>
+  <div><a href="#" class="text-dark text-decoration-none">Sign in</a></div>
+</div>
+<nav class="navbar navbar-custom px-3 py-2 d-flex justify-content-between align-items-center position-relative">
+  <div class="d-flex align-items-center">
+    <img src="images/eravfbzn.png" alt="T3T Motors" style="height: 150px;">
+    <span class="fw-bold ms-2">T3TMOTORS</span>
+  </div>
+  <div>
+    <i class="fas fa-heart me-3"></i>
+    <i class="fas fa-bars" id="hamburger" style="cursor:pointer;"></i>
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="#" class="text-dark">Home</a>
+      <a href="#" class="text-dark">Browse</a>
+      <a href="#" class="text-dark">Contact</a>
+    </div>
+  </div>
+</nav>
+<section class="search-bar text-center">
+  <h2 class="fw-bold my-3">Find your dream car</h2>
+  <div class="container">
+    <div class="input-group mb-3">
+      <input type="text" class="form-control search-input" placeholder="Find your dream car">
+      <button class="btn btn-danger" type="button"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="d-flex justify-content-center">
+      <button class="btn btn-outline-dark me-2"><i class="fas fa-car"></i> Make</button>
+      <button class="btn btn-outline-dark me-2"><i class="fas fa-calendar"></i> Year</button>
+      <button class="btn btn-outline-dark"><i class="fas fa-tachometer-alt"></i> Engine cc</button>
+    </div>
+  </div>
+</section>
+<div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/grok_image_7m18z8-1.jpg" class="d-block w-100" alt="Promo 1">
+    </div>
+    <div class="carousel-item">
+      <img src="images/file_00000000d60461f8a46bfbc31d31e985.png" class="d-block w-100" alt="Promo 2">
+    </div>
+    <div class="carousel-item">
+      <img src="images/4cFYbH-LogoMakr.png" class="d-block w-100" alt="Promo 3">
+    </div>
+  </div>
+</div>
+<section class="py-5 bg-light">
+  <div class="container">
+    <h3 class="fw-bold mb-4 text-center">Latest Cars</h3>
+    <div id="carList" class="row g-4"></div>
+  </div>
+</section>
+<footer class="bg-dark text-white text-center py-4">
+  <div class="mb-3">
+    <a href="#" class="text-white mx-2"><i class="fab fa-facebook fa-2x"></i></a>
+    <a href="#" class="text-white mx-2"><i class="fab fa-x-twitter fa-2x"></i></a>
+    <a href="#" class="text-white mx-2"><i class="fab fa-instagram fa-2x"></i></a>
+  </div>
+  <div>
+    <a href="#" class="text-white me-2">Home</a>
+    <a href="#" class="text-white me-2">Browse</a>
+    <a href="#" class="text-white">Contact</a>
+  </div>
+  <p class="small mt-3 mb-0">© 2025 T3TMOTORS</p>
+</footer>
+<a href="https://wa.me/YOURNUMBER" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+</a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getDatabase, ref, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";const firebaseConfig = { apiKey: "AIzaSyCgmQR9EZOMJl0XBcMA-mG7bKNUMsX-fus", authDomain: "t3t-motors.firebaseapp.com", databaseURL: "https://t3t-motors-default-rtdb.firebaseio.com", projectId: "t3t-motors", storageBucket: "t3t-motors.firebasestorage.app", messagingSenderId: "725269312180", appId: "1:725269312180:web:f1d480d46037b3647bdde1", measurementId: "G-5EPFG1JEXK" };
+
+const app = initializeApp(firebaseConfig); const db = getDatabase(app); const carList = document.getElementById("carList"); const latestCarsRef = query(ref(db, "cars"), limitToLast(6));
+
+onValue(latestCarsRef, snapshot => { const cars = []; snapshot.forEach(child => { cars.unshift({ id: child.key, ...child.val() }); }); carList.innerHTML = cars.map((car, index) => <div class="col-6"> <div class="card shadow-sm h-100"> <div id="carCarousel${index}" class="carousel slide" data-bs-ride="carousel"> <div class="carousel-inner"> ${(car.images || []).map((img, i) => <div class="carousel-item ${i === 0 ? 'active' : ''}"> <img src="${img}" class="d-block w-100" alt="Car image" loading="lazy"> </div> ).join('')} </div> </div> <div class="card-body" style="max-height: 160px; overflow-y: auto;"> <h5 class="card-title">${car.make || 'Unknown Make'}</h5> <p class="card-text small text-muted"> ${car.year || '----'} | ${car.engine || '----'}cc | KSH ${car.price?.toLocaleString() || '----'} </p> <p class="card-text">${car.description || ''}</p> </div> <div class="card-footer bg-white border-top-0"> <a href="car.html?id=${car.id}" class="btn btn-outline-success w-100">View More</a> </div> </div> </div> ).join(''); }); </script>
+
+<script>
+  document.getElementById("hamburger").addEventListener("click", function() {
+    const menu = document.getElementById("mobileMenu");
+    menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+  });
+</script></body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>T3T Motors - All Cars</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCgmQR9EZOMJl0XBcMA-mG7bKNUMsX-fus",
+      authDomain: "t3t-motors.firebaseapp.com",
+      databaseURL: "https://t3t-motors-default-rtdb.firebaseio.com",
+      projectId: "t3t-motors",
+      storageBucket: "t3t-motors.firebasestorage.app",
+      messagingSenderId: "725269312180",
+      appId: "1:725269312180:web:f1d480d46037b3647bdde1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("carContainer");
+
+      onValue(ref(db, "cars"), (snapshot) => {
+        container.innerHTML = "";
+
+        if (!snapshot.exists()) {
+          container.innerHTML = "<p class='text-center'>No cars found.</p>";
+          return;
+        }
+
+        snapshot.forEach((child) => {
+          const car = child.val();
+
+          const card = document.createElement("div");
+          card.className = "col-md-4 mb-4";
+
+          card.innerHTML = `
+            <div class="card h-100 shadow-sm">
+              <img src="${(car.images && car.images[0]) || 'https://via.placeholder.com/400x200'}" class="card-img-top" style="height:200px; object-fit:cover;" alt="${car.make}">
+              <div class="card-body">
+                <h5 class="card-title">${car.make} (${car.year})</h5>
+                <p class="card-text">${car.engine}cc | KSH ${car.price}</p>
+                <p class="card-text small text-muted">${car.description || ''}</p>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      });
+    });
+  </script>
+</head>
+
+<body class="bg-light">
+  <div class="container py-5">
+    <h2 class="text-center mb-4">All Available Cars</h2>
+    <div id="carContainer" class="row"></div>
+  </div>
+
+  <!-- Bootstrap JS (optional but useful) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
